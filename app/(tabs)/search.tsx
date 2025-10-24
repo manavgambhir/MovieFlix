@@ -13,7 +13,7 @@ const search = () => {
   const [searchQuery,setSearchQuery] = useState('')
 
   const {
-    data: moviesData,
+    data: moviesData = [],
     error: moviesError,
     loading: moviesLoading,
     refech: loadMovies,
@@ -23,10 +23,7 @@ const search = () => {
   useEffect(()=>{
     const timeOutId = setTimeout(async ()=>{
       if(searchQuery.trim()){
-        await loadMovies()
-        if(moviesData?.length>0 && moviesData?.[0]){
-          await updateSearchCount(searchQuery,moviesData[0]) 
-        }
+        await loadMovies()        
       }
       else{
         reset()
@@ -35,6 +32,13 @@ const search = () => {
 
     return () => clearTimeout(timeOutId)
   }, [searchQuery])
+
+  useEffect(() => {
+    if (moviesData && moviesData.length > 0) {
+      console.log('Movies loaded:', moviesData);
+      updateSearchCount(searchQuery.trim(), moviesData[0]);
+    }
+  }, [moviesData]);
 
   return (
     <View className='flex-1 bg-primary'>

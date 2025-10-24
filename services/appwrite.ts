@@ -15,7 +15,6 @@ export const updateSearchCount = async (query:string, movie:Movie) => {
         // checking if query is already present 
         const result = await database.listDocuments(DATABASE_ID, TABLE_ID, [Query.equal('searchTerm',query)])
 
-        console.log(result)
         // if found
         if(result.documents.length>0){
             const existingMovie = result.documents[0];
@@ -52,4 +51,17 @@ export const updateSearchCount = async (query:string, movie:Movie) => {
         throw error
     }
     
+}
+
+export const getTrendingMovies = async ():Promise<TrendingMovie[] | undefined> => {
+    try{
+        const result = await database.listDocuments(DATABASE_ID, TABLE_ID, 
+            [Query.limit(5), Query.orderDesc('count')]
+        )
+        return result.documents as unknown as TrendingMovie[]
+    }
+    catch(error){
+        console.log(error);
+        throw error
+    }
 }

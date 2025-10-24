@@ -7,7 +7,7 @@ interface Props{
     placeholder:string;
     onChangeText?: (text:string)=> void
     onPress?: () => void
-    value: string
+    value?: string
 }
 
 const SearchBar = ({onChangeText,onPress,placeholder,value}:Props) => {

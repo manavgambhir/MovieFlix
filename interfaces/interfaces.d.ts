@@ -71,7 +71,6 @@ interface MovieDetails {
   vote_count: number;
 }
 
-interface TrendingCardProps {
-  movie: TrendingMovie;
+interface TrendingCardProps extends TrendingMovie{
   index: number;
 }
