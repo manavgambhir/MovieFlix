@@ -5,10 +5,12 @@ import { useRouter } from 'expo-router'
 
 interface Props{
     placeholder:string;
+    onChangeText?: (text:string)=> void
     onPress?: () => void
+    value: string
 }
 
-const SearchBar = ({onPress,placeholder}:Props) => {
+const SearchBar = ({onChangeText,onPress,placeholder,value}:Props) => {
 
     const router = useRouter();
 
@@ -20,7 +22,8 @@ const SearchBar = ({onPress,placeholder}:Props) => {
       <TextInput
         onPress={onPress}
         placeholder={placeholder}
-        onChangeText={() => {}}
+        value={value}
+        onChangeText={onChangeText}
         placeholderTextColor="#a8b5db"
         className='flex-1 ml-2 text-white'/>
     </View>
