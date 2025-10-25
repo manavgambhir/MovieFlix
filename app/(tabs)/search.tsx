@@ -8,7 +8,7 @@ import { icons } from '@/constants/icons';
 import SearchBar from '@/components/SearchBar';
 import { updateSearchCount } from '@/services/appwrite';
 
-const search = () => {
+const Search = () => {
 
   const [searchQuery,setSearchQuery] = useState('')
 
@@ -35,7 +35,6 @@ const search = () => {
 
   useEffect(() => {
     if (moviesData && moviesData.length > 0) {
-      console.log('Movies loaded:', moviesData);
       updateSearchCount(searchQuery.trim(), moviesData[0]);
     }
   }, [moviesData]);
@@ -94,7 +93,7 @@ const search = () => {
               <Text className='text-red-500 px-3 my-3'> Error: {moviesError?.message} </Text>
             )}
 
-            { !moviesLoading && !moviesError && searchQuery.trim() && moviesData?.length > 0 && (
+            { !moviesLoading && !moviesError && !!searchQuery.trim()&& moviesData?.length > 0 && (
               <Text className='text-xl text-white font-bold'>Searfch result for {' '}
                 <Text className='text-accent '>{searchQuery}</Text>
               </Text>
@@ -106,7 +105,7 @@ const search = () => {
           !moviesLoading && !moviesError ? (
             <View className='mt-10 px-5'>
               <Text className='text-center text-gray-500'>
-                {searchQuery.trim()? 'No Movies Found' : 'Search for a Movie'}
+                {!!searchQuery.trim()? 'No Movies Found' : 'Search for a Movie'}
               </Text>
             </View>
           ) : null
@@ -116,4 +115,4 @@ const search = () => {
   )
 }
 
-export default search
+export default Search
